@@ -1,23 +1,63 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
 
 function App() {
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [fullName, setFullName] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // Prevent submit if fields are empty
+    if (!firstName || !lastName) {
+      return;
+    }
+
+    setFullName(`${firstName} ${lastName}`);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Full Name Display</h1>
+
+      {/* FORM ELEMENT */}
+      <form onSubmit={handleSubmit}>
+        
+        {/* FIRST NAME INPUT */}
+        <div className="input-group">
+          <label>First Name:</label>
+          <input
+            type="text"
+            placeholder="Enter first name"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* LAST NAME INPUT */}
+        <div className="input-group">
+          <label>Last Name:</label>
+          <input
+            type="text"
+            placeholder="Enter last name"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* BUTTON ELEMENT */}
+        <button type="submit">Submit</button>
+      </form>
+
+      {/* DISPLAY FULL NAME */}
+      {fullName && (
+        <h2>
+          Full Name: {fullName}
+        </h2>
+      )}
     </div>
   );
 }
